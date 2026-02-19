@@ -1,0 +1,29 @@
+{
+  "patterns": [
+    {
+      "name": "SQL Injection",
+      "risk": "HIGH",
+      "regex": "(?i)(union\\s+select|'\\s*or\\s*'\\s*=|\\bor\\b\\s+1\\s*=\\s*1|;\\s*drop\\s+table|--\\s*$|xp_cmdshell|exec\\s*\\(|insert\\s+into.*values|benchmark\\s*\\(|sleep\\s*\\(\\s*\\d)"
+    },
+    {
+      "name": "Path Traversal",
+      "risk": "HIGH",
+      "regex": "(\\.\\./|\\.\\.\\\\|%2e%2e%2f|%252e%252e%252f|%2e%2e/|\\.%2e/|%2e\\./|/etc/passwd|/etc/shadow|/proc/self|/var/log)"
+    },
+    {
+      "name": "XSS Attempt",
+      "risk": "MEDIUM",
+      "regex": "(?i)(<\\s*script[^>]*>|javascript\\s*:|on(error|load|click|mouseover)\\s*=|<\\s*iframe|<\\s*object|<\\s*embed|alert\\s*\\(|document\\.cookie|window\\.location)"
+    },
+    {
+      "name": "Command Injection",
+      "risk": "HIGH",
+      "regex": "(?i)(;\\s*(ls|cat|id|pwd|whoami|uname|wget|curl)\\b|\\|\\s*(ls|cat|id|whoami|wget|curl)\\b|`[^`]{1,80}`|\\$\\([^)]{1,80}\\)|\\bwget\\s+http|\\bcurl\\s+http)"
+    }
+  ],
+  "brute_force": {
+    "threshold": 5,
+    "window_seconds": 60,
+    "risk": "HIGH"
+  }
+}
